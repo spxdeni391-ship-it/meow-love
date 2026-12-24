@@ -3,73 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cyber Downloader</title>
+<title>Meow Love</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#07020f;color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
-#intro{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:99;animation:introOut .6s ease 3s forwards}
-#intro h1{font-size:34px;letter-spacing:3px;color:#c084fc;text-shadow:0 0 10px #a855f7,0 0 30px #a855f7,0 0 60px #7c3aed;animation:glitch 1s infinite alternate;text-align:center}
-#intro p{margin-top:12px;color:#e9d5ff;letter-spacing:2px;font-size:13px;opacity:0;animation:fadeIn 1s ease 1s forwards}
-.bar{width:200px;height:4px;background:#2e1065;margin-top:25px;border-radius:10px;overflow:hidden}
-.bar div{height:100%;width:0;background:#c084fc;box-shadow:0 0 15px #a855f7;animation:load 2.4s ease forwards}
-@keyframes load{to{width:100%}}
-@keyframes fadeIn{to{opacity:1}}
-@keyframes introOut{to{opacity:0;visibility:hidden}}
-@keyframes glitch{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
-.box{width:100%;max-width:420px;background:rgba(88,28,135,.15);border:1px solid #a855f7;border-radius:20px;padding:28px 22px;box-shadow:0 0 25px rgba(168,85,247,.55);text-align:center}
-h2{color:#d8b4fe;text-shadow:0 0 15px #a855f7;letter-spacing:2px;margin-bottom:8px}
-.sub{color:#c4b5fd;font-size:13px;margin-bottom:22px}
-input{width:100%;padding:15px;border-radius:12px;border:1px solid #7c3aed;background:#0f0520;color:#fff;outline:none;margin-bottom:14px}
-button,.dl{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#c026d3);color:#fff;font-weight:bold;letter-spacing:1px;box-shadow:0 0 20px rgba(192,38,211,.6);text-decoration:none}
-#loading{display:none;margin:22px auto;width:52px;height:52px;border:5px solid #2e1065;border-top-color:#e879f9;border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-#result{margin-top:20px}
-video{width:100%;border-radius:14px;border:1px solid #a855f7;margin-bottom:14px}
-#error{color:#fda4af;margin-top:15px;font-size:14px;word-break:break-word}
-.credit{margin-top:20px;color:#a78bfa;font-size:12px}
+body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#ffe6f0,#fff5f8);font-family:sans-serif;text-align:center;overflow:hidden}
+h1{color:#ff4d88;margin:0}
+p{color:#b04a6a;font-size:18px;padding:0 24px;min-height:50px}
+#cat{font-size:130px;cursor:pointer;transition:.2s;user-select:none}
+#cat:active{transform:scale(1.15) rotate(-5deg)}
+.heart{position:absolute;font-size:28px;animation:up 1.6s forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-220px);opacity:0}}
+small{color:#d98aa5}
 </style>
 </head>
 <body>
-<div id="intro">
-<h1>CYBER<br>DOWNLOADER</h1>
-<div class="bar"><div></div></div>
-<p>created by Deni Setiawan</p>
-</div>
-<div class="box">
-<h2>⚡ CYBER DOWNLOADER</h2>
-<p class="sub">Download TikTok tanpa watermark</p>
-<input id="url" placeholder="Paste link TikTok di sini...">
-<button onclick="downloadVideo()">DOWNLOAD</button>
-<div id="loading"></div>
-<p id="error"></p>
-<div id="result"></div>
-<p class="credit">created by Deni Setiawan</p>
-</div>
+<h1>Meow Love 💗</h1>
+<div id="cat">🐱</div>
+<p id="msg">Pencet kucingnya dong sayang...</p>
+<small>dibuat khusus buat kamu</small>
 <script>
-function downloadVideo(){
-const url=document.getElementById('url').value.trim();
-const loading=document.getElementById('loading');
-const result=document.getElementById('result');
-const error=document.getElementById('error');
-result.innerHTML='';error.innerText='';
-if(!url){error.innerText='Linknya kosong brok';return;}
-loading.style.display='block';
-setTimeout(function(){
-try{
-const text=Android.getVideo(url);
-if(!text) throw new Error('Server kosong, coba lagi bentar');
-const data=JSON.parse(text);
-if(!data.data || !data.data.play) throw new Error(data.msg || 'Video tidak ditemukan');
-let video=data.data.hdplay || data.data.play;
-if(video.startsWith('/')) video='https://www.tikwm.com'+video;
-result.innerHTML='<video src="'+video+'" controls></video><a class="dl" href="'+video+'">⬇ DOWNLOAD VIDEO</a>';
-}catch(e){
-error.innerText='Error: '+e.message;
-}finally{
-loading.style.display='none';
-}
-},100);
-}
+const msgs=[
+"Meow... aku sayang kamu 💗",
+"Kamu udah makan belum? Jangan telat yaa",
+"Hari ini kamu cantik banget, serius",
+"Kalo capek, istirahat. Aku temenin",
+"Jangan lupa cas HP, nanti aku kangen",
+"Kamu itu rumah paling nyaman buat aku",
+"Meow meow, peluk dulu dong 🤗",
+"Selamanya sama kamu ya? 💍"
+];
+let i=0;
+document.getElementById('cat').onclick=e=>{
+document.getElementById('msg').textContent=msgs[i++%msgs.length];
+for(let j=0;j<6;j++){
+let h=document.createElement('div');
+h.className='heart';h.textContent='💗';
+h.style.left=(e.clientX-40+Math.random()*80)+'px';
+h.style.top=e.clientY+'px';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1600);
+}};
 </script>
 </body>
 </html>
