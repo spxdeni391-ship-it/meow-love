@@ -8,8 +8,8 @@
         android:allowBackup="true"
         android:label="Meow Love"
         android:supportsRtl="true"
-                android:icon="@drawable/logo"
-        android:roundIcon="@drawable/logo"
+                android:icon="@drawable/logo2"
+        android:roundIcon="@drawable/logo2"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
             android:name=".MainActivity"
